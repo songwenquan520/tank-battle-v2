@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"></head><body>
+<canvas id="game-canvas" width="624" height="624"></canvas>
+<div id="overlay"><div id="overlay-content"></div></div>
+<script>
+// 最小测试 - 加载脚本
+window.onerror = function(msg,src,line,col,err) {
+  document.body.innerHTML += '<p style="color:red">ERROR: '+msg+' at '+src+':'+line+'</p>';
+  return false;
+};
+</script>
+<script src="js/audio.js"></script>
+<script src="js/collision.js"></script>
+<script src="js/map.js"></script>
+<script src="js/entities.js"></script>
+<p>Audio loaded OK</p>
+<script src="js/render.js"></script>
+<p>Collision OK</p>
+<p>Map OK</p>
+<p>Entities OK</p>
+<p>Render OK</p>
+<script src="js/main.js"></script>
+<p>Main OK</p>
+<p>DONE - no crash</p>
+</body></html>

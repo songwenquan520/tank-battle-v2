@@ -1,0 +1,169 @@
+/* ═══════════════════════════════════════════
+   坦克大战 - Cyber Battle Theme
+   ═══════════════════════════════════════════ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #06060f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Orbitron', 'Segoe UI', 'PingFang SC', monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* 背景动画 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(0,255,100,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,100,.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridScroll 25s linear infinite;
+  pointer-events: none;
+}
+@keyframes gridScroll {
+  0%   { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+/* ── 画布容器 ── */
+#game-wrapper {
+  position: relative;
+  border: 2px solid rgba(0,255,100,.25);
+  border-radius: 10px;
+  box-shadow:
+    0 0 30px rgba(0,255,100,.12),
+    0 0 80px rgba(0,255,100,.04),
+    inset 0 0 40px rgba(0,0,0,.6);
+  animation: borderPulse 4s ease-in-out infinite;
+}
+@keyframes borderPulse {
+  0%,100% { box-shadow: 0 0 30px rgba(0,255,100,.12), 0 0 80px rgba(0,255,100,.04); }
+  50%     { box-shadow: 0 0 45px rgba(0,255,100,.25), 0 0 100px rgba(0,255,100,.08); }
+}
+
+canvas {
+  display: block;
+  background: #080c14;
+  position: relative;
+  z-index: 0;
+}
+
+/* 屏幕震动 */
+@keyframes shake {
+  0%,100% { transform: translate(0,0); }
+  10%     { transform: translate(-5px, 2px); }
+  20%     { transform: translate( 5px,-3px); }
+  30%     { transform: translate(-3px,-4px); }
+  40%     { transform: translate( 4px, 3px); }
+  50%     { transform: translate(-2px, 1px); }
+  60%     { transform: translate( 2px,-2px); }
+  70%     { transform: translate(-4px,-1px); }
+  80%     { transform: translate( 1px, 3px); }
+  90%     { transform: translate(-3px, 1px); }
+}
+#game-wrapper.shake { animation: shake .5s ease-out; }
+
+/* ── HUD ── */
+#hud {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+#hud span {
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,255,100,.15);
+  color: #00ff64;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-shadow: 0 0 6px rgba(0,255,100,.5);
+  white-space: nowrap;
+}
+#hud b { color: #ffdd00; text-shadow: 0 0 8px rgba(255,221,0,.6); }
+#hud-base b { color: #ff3344; text-shadow: 0 0 8px rgba(255,50,70,.6); }
+
+/* ── Overlay ── */
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3,3,12,.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 3;
+  transition: opacity .3s;
+}
+#overlay.hidden { opacity: 0; pointer-events: none; }
+
+#overlay-content {
+  text-align: center;
+  color: #e0e0e0;
+  padding: 30px 40px;
+  border: 1px solid rgba(0,255,100,.2);
+  border-radius: 16px;
+  background: rgba(0,0,0,.5);
+  min-width: 300px;
+}
+
+#overlay h1 {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  background: linear-gradient(180deg, #00ff64, #00aa44);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 16px rgba(0,255,100,.5));
+}
+#overlay h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+  color: #ff4466;
+  text-shadow: 0 0 12px rgba(255,68,100,.5);
+}
+#overlay p { margin: 6px 0; font-size: 13px; color: #aaa; }
+#overlay .score-big { font-size: 18px; color: #ffdd00; font-weight: 700; }
+
+#overlay button {
+  margin-top: 16px;
+  padding: 10px 32px;
+  font: 700 14px 'Orbitron', monospace;
+  color: #00ff64;
+  background: transparent;
+  border: 2px solid #00ff64;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all .25s;
+  position: relative;
+  overflow: hidden;
+}
+#overlay button:hover {
+  background: rgba(0,255,100,.1);
+  box-shadow: 0 0 25px rgba(0,255,100,.3);
+  transform: translateY(-2px);
+}
+#overlay button:active {
+  transform: translateY(0);
+  background: rgba(0,255,100,.2);
+}
